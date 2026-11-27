@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /app/data/recommendations.db
+    volumes:
+      - recommendation-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  recommendation-data:
